@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>3. Três Pontos com Nomes</title>
+</head>
+<body>
+  <h2>Três pontos A, B e C</h2>
+  <canvas id="canvas" width="400" height="300" style="border: 1px solid black;"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Ponto A
+    ctx.fillStyle = "red";
+    ctx.beginPath();
+    ctx.arc(200, 100, 5, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.font = "16px Arial";
+    ctx.fillText("A", 190, 95);
+
+    // Ponto B
+    ctx.fillStyle = "blue";
+    ctx.beginPath();
+    ctx.arc(140, 200, 5, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.fillText("B", 130, 195);
+
+    // Ponto C
+    ctx.fillStyle = "green";
+    ctx.beginPath();
+    ctx.arc(260, 200, 5, 0, 2 * Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "black";
+    ctx.fillText("C", 250, 195);
+  </script>
+</body>
+</html>

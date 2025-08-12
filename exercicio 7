@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>7. Retas Perpendiculares</title>
+</head>
+<body>
+  <h2>Retas perpendiculares (90°)</h2>
+  <canvas id="canvas" width="400" height="300" style="border: 1px solid black;"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Novo ponto de interseção
+    const centro = {x: 150, y: 100};
+
+    // Reta horizontal (passa por y = centro.y)
+    ctx.strokeStyle = "blue";
+    ctx.beginPath();
+    ctx.moveTo(0, centro.y);
+    ctx.lineTo(400, centro.y);
+    ctx.stroke();
+
+    // Reta vertical (passa por x = centro.x)
+    ctx.strokeStyle = "red";
+    ctx.beginPath();
+    ctx.moveTo(centro.x, 0);
+    ctx.lineTo(centro.x, 300);
+    ctx.stroke();
+
+    // Marcar ponto de interseção
+    ctx.fillStyle = "green";
+    ctx.beginPath();
+    ctx.arc(centro.x, centro.y, 6, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Escrever coordenadas do ponto
+    ctx.fillStyle = "black";
+    ctx.font = "14px Arial";
+    ctx.fillText(`(${centro.x}, ${centro.y})`, centro.x + 10, centro.y - 10);
+
+    // Título visual no canvas
+    ctx.fillStyle = "black";
+    ctx.font = "16px Arial";
+    ctx.fillText("90°", centro.x + 10, centro.y + 20);
+  </script>
+</body>
+</html>

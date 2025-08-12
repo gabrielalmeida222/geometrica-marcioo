@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>9. Triângulo</title>
+</head>
+<body>
+  <h2>Meu primeiro triângulo</h2>
+  <canvas id="canvas" width="400" height="300" style="border: 1px solid black;"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Vértices do triângulo atualizados
+    const A = {x: 150, y: 80};   // Vértice superior

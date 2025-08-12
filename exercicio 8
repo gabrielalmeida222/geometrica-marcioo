@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>8. Ponto Médio</title>
+</head>
+<body>
+  <h2>Calculando o ponto médio de um segmento</h2>
+  <canvas id="canvas" width="400" height="300" style="border: 1px solid black;"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Pontos A e B atualizados
+    const A = {x: 50, y: 50};
+    const B = {x: 150, y: 250};
+
+    // Calcula o ponto médio
+    const medio = {
+      x: (A.x + B.x) / 2,
+      y: (A.y + B.y) / 2
+    };
+
+    // Desenha o segmento AB
+    ctx.strokeStyle = "black";
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(B.x, B.y);
+    ctx.stroke();
+
+    // Desenha os pontos A e B
+    ctx.fillStyle = "red";
+    ctx.beginPath();
+    ctx.arc(A.x, A.y, 5, 0, 2 * Math.PI);
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.arc(B.x, B.y, 5, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Desenha o ponto médio
+    ctx.fillStyle = "green";
+    ctx.beginPath();
+    ctx.arc(medio.x, medio.y, 6, 0, 2 * Math.PI);
+    ctx.fill();
+
+    // Nomeia os pontos
+    ctx.fillStyle = "black";
+    ctx.font = "14px Arial";
+    ctx.fillText("A", A.x - 10, A.y - 10);
+    ctx.fillText("B", B.x + 5, B.y - 10);
+    ctx.fillText("M", medio.x + 10, medio.y - 10); // ponto médio M
+  </script>
+</body>
+</html>

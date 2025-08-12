@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>5. Dois Segmentos</title>
+</head>
+<body>
+  <h2>Dois segmentos AB e CD</h2>
+  <canvas id="canvas" width="400" height="300" style="border: 1px solid black;"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Coordenadas dos primeiros segmentos
+    const A = {x: 50, y: 100};
+    const B = {x: 350, y: 100};
+
+    const C = {x: 100, y: 50};
+    const D = {x: 300, y: 200};
+
+    // Novo segmento EF
+    const E = {x: 100, y: 250};
+    const F = {x: 300, y: 250};
+
+    // Função para desenhar segmento
+    function desenhaSegmento(p1, p2, cor) {
+      ctx.strokeStyle = cor;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.lineTo(p2.x, p2.y);
+      ctx.stroke();
+
+      // Desenha os pontos
+      [p1, p2].forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, 2 * Math.PI);
+        ctx.fillStyle = cor;
+        ctx.fill();
+      });
+    }
+
+    // Desenha segmentos
+    desenhaSegmento(A, B, "red");
+    desenhaSegmento(C, D, "blue");
+    desenhaSegmento(E, F, "green"); // novo segmento EF
+
+    // Nomes dos pontos
+    ctx.fillStyle = "black";
+    ctx.font = "14px Arial";
+    ctx.fillText("A", A.x - 10, A.y - 10);
+    ctx.fillText("B", B.x + 5, B.y - 10);
+    ctx.fillText("C", C.x - 10, C.y - 10);
+    ctx.fillText("D", D.x + 5, D.y - 10);
